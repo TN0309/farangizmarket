@@ -1014,6 +1014,23 @@ body {
   color: var(--gray);
   font-size: 13px;
 }
+/* Ekranni o'ngga cho'zilishini butunlay to'xtatish */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+  position: relative;
+}
+
+.drawer {
+  right: 0 !important;
+  transform: translateX(105%);
+  transition: transform 0.3s ease !important;
+}
+
+.drawer.active {
+  transform: translateX(0) !important;
+}
+
 
 /* =========================================
    TO'LIQ RESPONSIVE (PLANSHET VA MOBIL)
