@@ -444,3 +444,35 @@ renderProducts();
 renderCart();
 renderWishlist();
 renderRecent();
+
+// =========================================
+// RASMLAR OCHILMAY QOLGANDA AVTOMATIK ZAXIRA
+// =========================================
+function getFallbackSVG(title = "Tech Gadget") {
+  const shortTitle = title.slice(0, 22);
+  const svg = `
+    <svg xmlns="http://w3.org" width="600" height="450" viewBox="0 0 600 450">
+      <defs>
+        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4f46e5"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#g)"/>
+      <circle cx="300" cy="185" r="55" fill="rgba(255,255,255,0.18)"/>
+      <text x="300" y="200" font-size="44" text-anchor="middle" fill="#ffffff">📦</text>
+      <text x="300" y="285" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#ffffff">${shortTitle}</text>
+      <text x="300" y="318" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#e2e8f0">FarangizMarket Original</text>
+    </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+// Sahifadagi barcha rasmlarni kuzatib, xato bersa darhol SVG rasmga almashtiradi
+document.addEventListener("error", function (e) {
+  if (e.target.tagName && e.target.tagName.toLowerCase() === "img") {
+    if (!e.target.dataset.fallbackApplied) {
+      e.target.dataset.fallbackApplied = "true";
+      e.target.src = getFallbackSVG(e.target.alt || "FarangizMarket");
+    }
+  }
+}, true);

@@ -1020,3 +1020,191 @@ body {
   .qv-grid { grid-template-columns: 1fr; }
   .search-box { display: none; }
 }
+
+/* =========================================
+   RESPONSIVE (PLANSHET VA MOBIL QURILMALAR)
+   ========================================= */
+
+@media (max-width: 992px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    padding: 34px 28px;
+    text-align: center;
+  }
+
+  .hero-btns {
+    justify-content: center;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-flex {
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  /* Navbar mobil ko'rinishda 2 qatorga chiroyli joylashadi */
+  .nav-content {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  /* Qidiruv maydoni yashirilmaydi, pastki qatorga to'liq kenglikda tushadi */
+  .search-box {
+    display: flex;
+    order: 3;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .cart-btn span:not(.badge) {
+    display: none; /* Telefonda faqat savat ikonka va soni qoladi */
+  }
+
+  .cart-btn {
+    padding: 10px 12px;
+  }
+
+  /* Filtrlar telefonda gorizontal silliq suriladigan (scroll) bo'ladi */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sort-box {
+    justify-content: space-between;
+  }
+
+  .sort-box select {
+    flex: 1;
+  }
+
+  /* Quick View modali telefonda 1 ustun bo'ladi */
+  .qv-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .qv-grid img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero {
+    padding: 16px 0;
+  }
+
+  .hero-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .hero-text h1 {
+    font-size: 24px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+  }
+
+  /* Telefonda mahsulotlar 2 ustunli (Uzum Market uslubida) chiqadi */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .img-wrapper {
+    height: 150px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-title {
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .installment-pill {
+    font-size: 10px;
+    padding: 3px 6px;
+    margin-bottom: 8px;
+  }
+
+  .old-price {
+    font-size: 11px;
+  }
+
+  .product-price {
+    font-size: 15px;
+  }
+
+  .add-btn {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .drawer {
+    width: 100%;
+  }
+
+  .live-purchase {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
