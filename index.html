@@ -1,228 +1,124 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FarangizMarket — Zamonaviy Onlayn Do'kon</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarangizMarket — Zamonaviy Onlayn Do‘kon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="top-promo"><div class="container promo-flex">
+  <span>🎉 <b>FARANGIZ10</b> bilan <b>10% chegirma</b> · 5 mln so‘mdan yuqori xaridga bepul yetkazish</span>
+  <span>⚡ Aksiya tugashiga: <b id="flashTimer">00:00:00</b></span>
+</div></div>
 
-  <!-- Yuqori aksiya va jonli taymer -->
-  <div class="top-promo">
-    <div class="container promo-flex">
-      <span>🎉 <strong>FARANGIZ10</strong> promokodi bilan <strong>10% chegirma</strong>! Bepul yetkazib berish.</span>
-      <div class="countdown-box">⚡ Aksiya tugashiga: <strong id="flashTimer">02:45:19</strong></div>
+<header class="navbar"><div class="container nav-content">
+  <a href="#" class="logo"><i>F</i><b>Farangiz<span>Market</span></b></a>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Gadjet qidiring…  ( / )" autocomplete="off">
+  </div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggleBtn" title="Tungi/kunduzgi rejim">🌙</button>
+    <button class="icon-btn" id="openOrdersBtn" title="Buyurtmalarim">📦<em id="orderCount">0</em></button>
+    <button class="icon-btn" id="openWishlistBtn" title="Sevimlilar">❤️<em id="wishCount">0</em></button>
+    <button class="cart-btn" id="openCartBtn">🛒 Savat <em id="cartCount">0</em></button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="container"><div class="hero-card">
+  <div class="hero-text">
+    <span class="hero-badge">🔥 Texnologiya yarmarkasi 2026</span>
+    <h1>Orzuingizdagi gadjetlar <span>eng qulay narxda</span></h1>
+    <p>Original smartfonlar, noutbuklar, gaming va aqlli uy texnikasi — 24 soat ichida eshigingizgacha.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-primary">Katalogni ko‘rish ↓</a>
+      <button class="btn-secondary" onclick="copyPromo()">🎁 FARANGIZ10 nusxalash</button>
+    </div>
+    <div class="hero-stats"><div><b>20+</b><span>Gadjet</span></div><div><b>24 s</b><span>Yetkazish</span></div><div><b>100%</b><span>Kafolat</span></div></div>
+  </div>
+  <div class="hero-visual"><div class="showcase" id="showcase"></div></div>
+</div></div></section>
+
+<main class="container" id="catalog">
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">Barchasi</button>
+      <button class="filter-btn" data-category="smartfon">📱 Smartfonlar</button>
+      <button class="filter-btn" data-category="noutbuk">💻 Noutbuklar</button>
+      <button class="filter-btn" data-category="audio">🎧 Audio</button>
+      <button class="filter-btn" data-category="gaming">🎮 Gaming</button>
+      <button class="filter-btn" data-category="uy">🏠 Aqlli uy</button>
+    </div>
+    <div class="tools">
+      <label class="price-range">Maks. narx: <b id="priceVal"></b><input type="range" id="priceRange" step="500000"></label>
+      <select id="sortSelect">
+        <option value="default">Ommabop</option>
+        <option value="price-asc">Arzonroqdan qimmatga</option>
+        <option value="price-desc">Qimmatroqdan arzonga</option>
+        <option value="rating">Yuqori reyting</option>
+        <option value="discount">Eng katta chegirma</option>
+      </select>
     </div>
   </div>
-
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">
-        <div class="logo-icon">F</div>
-        Farangiz<span>Market</span>
-      </a>
-      
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="20 dan ortiq gadjetlar orasidan qidiring...">
-        <button id="searchBtn">Qidirish</button>
-      </div>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggleBtn" title="Tungi/Kunduzgi rejim">🌙</button>
-        <button class="icon-btn" id="openWishlistBtn" title="Sevimlilar">
-          ❤️ <span class="badge-alt" id="wishCount">0</span>
-        </button>
-        <button class="cart-btn" id="openCartBtn">
-          🛒 <span>Savat</span> <span class="badge" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Banner -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-card">
-        <div class="hero-text">
-          <span class="hero-badge">🔥 Katta texnologiya yarmarkasi 2026</span>
-          <h1>Orzuingizdagi gadjetlar endi eng qulay narxda</h1>
-          <p>Original smartfonlar, kuchli noutbuklar, gaming jihozlar va aqlli uy texnikasi — 24 soat ichida eshigingizgacha.</p>
-          <div class="hero-btns">
-            <a href="#catalog" class="btn-primary">Katalogni ko'rish ↓</a>
-            <button class="btn-secondary" onclick="copyPromo()">🎁 Promokod: FARANGIZ10</button>
-          </div>
-        </div>
-        
-         <div class="hero-visual">
-          <div class="promo-showcase">
-            <div class="showcase-badge">🔥 TOP TAKLIF</div>
-            <div class="showcase-icon">📱💻🎧</div>
-            <h3>iPhone 16 Pro Max + AirPods</h3>
-            <p>To'plamda xarid qiling va <strong>2 000 000 so'm</strong> tejang!</p>
-            <div class="showcase-stats">
-              <div><strong>20+</strong><span>Gadjetlar</span></div>
-              <div><strong>24s</strong><span>Yetkazish</span></div>
-              <div><strong>100%</strong><span>Kafolat</span></div>
-            </div>
-          </div>
-        </div>
-
-      
-    </div>
+  <p class="result-info" id="resultInfo"></p>
+  <div class="products-grid" id="productsGrid"></div>
+  <section id="recentSection" hidden>
+    <div class="section-head"><h2>👀 Yaqinda ko‘rilganlar</h2><button class="link-btn" onclick="clearRecent()">Tozalash</button></div>
+    <div class="recent-grid" id="recentGrid"></div>
   </section>
+</main>
 
-  <!-- Katalog va Filtrlar -->
-  <main class="container" id="catalog">
-    <div class="toolbar">
-      <div class="filters">
-        <button class="filter-btn active" data-category="all">Barchasi (20)</button>
-        <button class="filter-btn" data-category="smartfon">📱 Smartfonlar</button>
-        <button class="filter-btn" data-category="noutbuk">💻 Noutbuklar</button>
-        <button class="filter-btn" data-category="audio">🎧 Audio & Soatlar</button>
-        <button class="filter-btn" data-category="gaming">🎮 Gaming</button>
-        <button class="filter-btn" data-category="uy">🏠 Aqlli uy</button>
-      </div>
+<div class="overlay" id="overlay"></div>
 
-      <div class="sort-box">
-        <label for="sortSelect">Saralash:</label>
-        <select id="sortSelect">
-          <option value="default">Ommabop</option>
-          <option value="price-asc">Arzonroqdan qimmatga</option>
-          <option value="price-desc">Qimmatroqdan arzonga</option>
-          <option value="rating">Yuqori reyting</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Mahsulotlar setkasi -->
-    <div class="products-grid" id="productsGrid"></div>
-
-    <!-- Yaqinda ko'rilgan mahsulotlar -->
-    <section class="recent-section" id="recentSection" style="display: none;">
-      <div class="section-head">
-        <h2>👀 Yaqinda ko'rilgan mahsulotlar</h2>
-        <button class="clear-recent-btn" onclick="clearRecent()">Tozalash</button>
-      </div>
-      <div class="recent-grid" id="recentGrid"></div>
-    </section>
-  </main>
-
-  <!-- Overlay -->
-  <div class="overlay" id="overlay"></div>
-
-  <!-- Savat (Yon oyna) -->
-  <aside class="drawer" id="cartDrawer">
-    <div class="drawer-header">
-      <h2>🛒 Savatingiz</h2>
-      <button class="close-btn" onclick="closeAllDrawers()">✕</button>
-    </div>
-
-    <div class="drawer-body" id="cartItems"></div>
-
-    <div class="drawer-footer">
-      <div class="savings-banner" id="savingsBanner" style="display: none;">
-        🎉 Siz bu xariddan <strong id="totalSaved">0 so'm</strong> tejayapsiz!
-      </div>
-
-      <div class="promo-input-group">
-        <input type="text" id="promoInput" placeholder="Promokod: FARANGIZ10">
-        <button id="applyPromoBtn">Qo'llash</button>
-      </div>
-      <div id="promoStatus" class="promo-status"></div>
-
-      <div class="price-breakdown">
-        <div class="row">
-          <span>Mahsulotlar:</span>
-          <span id="subtotalPrice">0 so'm</span>
-        </div>
-        <div class="row discount-row" id="discountRow" style="display: none;">
-          <span>Promokod chegirmasi (10%):</span>
-          <span id="discountAmount">-0 so'm</span>
-        </div>
-        <div class="row total">
-          <span>Jami to'lov:</span>
-          <strong id="cartTotal">0 so'm</strong>
-        </div>
-      </div>
-
-      <button class="checkout-btn" id="openCheckoutBtn" disabled>Buyurtmani rasmiylashtirish</button>
-    </div>
-  </aside>
-
-  <!-- Sevimlilar (Wishlist) yon oynasi -->
-  <aside class="drawer" id="wishDrawer">
-    <div class="drawer-header">
-      <h2>❤️ Sevimli mahsulotlar</h2>
-      <button class="close-btn" onclick="closeAllDrawers()">✕</button>
-    </div>
-    <div class="drawer-body" id="wishItems"></div>
-  </aside>
-
-  <!-- Mahsulotni batafsil ko'rish modali (Quick View) -->
-  <div class="modal" id="quickViewModal">
-    <div class="modal-content quick-view-box" id="quickViewContent"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-header"><h2>🛒 Savatingiz</h2><button class="close-btn" onclick="closeAll()">✕</button></div>
+  <div class="ship" id="shipBar"></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-footer">
+    <div class="savings" id="savings" hidden></div>
+    <div class="promo-row"><input id="promoInput" placeholder="Promokod"><button id="applyPromoBtn">Qo‘llash</button></div>
+    <div id="promoStatus" class="promo-status"></div>
+    <div class="row"><span>Mahsulotlar:</span><span id="subtotalPrice"></span></div>
+    <div class="row" id="discountRow" hidden><span id="discountLabel"></span><span id="discountAmount"></span></div>
+    <div class="row total"><span>Jami to‘lov:</span><b id="cartTotal"></b></div>
+    <button class="checkout-btn" id="openCheckoutBtn" disabled>Buyurtmani rasmiylashtirish</button>
   </div>
+</aside>
+<aside class="drawer" id="wishDrawer">
+  <div class="drawer-header"><h2>❤️ Sevimlilar</h2><button class="close-btn" onclick="closeAll()">✕</button></div>
+  <div class="drawer-body" id="wishItems"></div>
+</aside>
+<aside class="drawer" id="ordersDrawer">
+  <div class="drawer-header"><h2>📦 Buyurtmalarim</h2><button class="close-btn" onclick="closeAll()">✕</button></div>
+  <div class="drawer-body" id="orderItems"></div>
+</aside>
 
-  <!-- Buyurtma berish modali -->
-  <div class="modal" id="checkoutModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>📦 Buyurtmani rasmiylashtirish</h3>
-        <button class="close-btn" onclick="closeAllModals()">✕</button>
-      </div>
-      <form id="orderForm">
-        <div class="form-group">
-          <label>Ism va familiyangiz *</label>
-          <input type="text" id="customerName" required placeholder="Ismatullayeva Farangiz">
-        </div>
-        <div class="form-group">
-          <label>Telefon raqamingiz *</label>
-          <input type="tel" id="customerPhone" required placeholder="+998 90 123 45 67">
-        </div>
-        <div class="form-group">
-          <label>To'lov turi</label>
-          <select id="paymentMethod">
-            <option value="Naqd pul (kuryerga)">💵 Naqd pul (kuryerga)</option>
-            <option value="Click / Payme">💳 Click / Payme orqali</option>
-            <option value="Muddatli to'lov (12 oy)">📅 Muddatli to'lov (12 oy)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Yetkazib berish manzili *</label>
-          <textarea id="customerAddress" rows="2" required placeholder="Shahar, tuman, ko'cha va uy raqami..."></textarea>
-        </div>
-        <div class="order-summary">
-          To'lanadigan summa: <strong id="modalTotal">0 so'm</strong>
-        </div>
-        <button type="submit" class="submit-order-btn">✅ Buyurtmani tasdiqlash</button>
-      </form>
-    </div>
-  </div>
+<div class="modal" id="quickViewModal"><div class="modal-content wide" id="quickViewContent"></div></div>
+<div class="modal" id="checkoutModal"><div class="modal-content">
+  <div class="drawer-header"><h3>📦 Buyurtmani rasmiylashtirish</h3><button class="close-btn" onclick="closeAll()">✕</button></div>
+  <form id="orderForm" novalidate>
+    <label>Ism va familiya *<input id="customerName" required placeholder="Ismatullayeva Farangiz"></label>
+    <label>Telefon *<input id="customerPhone" type="tel" required placeholder="+998 90 123 45 67"></label>
+    <label>To‘lov turi<select id="paymentMethod">
+      <option>💵 Naqd pul (kuryerga)</option><option>💳 Click / Payme</option><option>📅 Muddatli to‘lov (12 oy)</option></select></label>
+    <label>Manzil *<textarea id="customerAddress" rows="2" required placeholder="Shahar, tuman, ko‘cha, uy"></textarea></label>
+    <p class="form-err" id="formErr"></p>
+    <div class="order-summary">To‘lanadigan summa: <b id="modalTotal"></b></div>
+    <button type="submit" class="checkout-btn">✅ Buyurtmani tasdiqlash</button>
+  </form>
+</div></div>
+<div class="modal" id="receiptModal"><div class="modal-content receipt" id="receiptContent"></div></div>
 
-  <!-- Buyurtma cheki (Receipt) modali -->
-  <div class="modal" id="receiptModal">
-    <div class="modal-content receipt-box" id="receiptContent"></div>
-  </div>
+<div class="live" id="livePurchase"></div>
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="Yuqoriga">↑</button>
 
-  <!-- Jonli xarid bildirishnomasi (Social Proof) -->
-  <div class="live-purchase" id="livePurchase"></div>
-
-  <!-- Toast xabarnoma -->
-  <div class="toast" id="toast"></div>
-
-  <footer class="footer">
-    <div class="container footer-content">
-      <div>
-        <h3>Farangiz<span>Market</span></h3>
-        <p>Sifatli texnika va zamonaviy gadjetlar platformasi.</p>
-      </div>
-      <p class="copyright">© 2026 FarangizMarket. Barcha huquqlar himoyalangan.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+<footer class="footer"><div class="container foot">
+  <div><h3>Farangiz<span>Market</span></h3><p>Sifatli texnika va zamonaviy gadjetlar platformasi.</p></div>
+  <p>© 2026 FarangizMarket</p>
+</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
